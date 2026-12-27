@@ -1,0 +1,73 @@
+{
+  "total": 27000,
+  "unique_sentences": 27000,
+  "augmented_train": 2700,
+  "splits": {
+    "train": 18900,
+    "validation": 4050,
+    "test": 4050
+  },
+  "intents": {
+    "Inquiry": 5400,
+    "Cancellation": 5400,
+    "Order": 5400,
+    "Booking": 5400,
+    "Modification": 5400
+  },
+  "domains": {
+    "Healthcare": 4500,
+    "Shopping": 4500,
+    "Appointments": 4500,
+    "Accommodation": 4500,
+    "Food": 4500,
+    "Transportation": 4500
+  },
+  "templates_per_split": {
+    "train": 360,
+    "validation": 90,
+    "test": 90
+  },
+  "entity_counts": {
+    "FACILITY": 4237,
+    "DATE": 8971,
+    "TIME": 6542,
+    "PRODUCT": 7393,
+    "LOCATION": 11699,
+    "SERVICE": 11752,
+    "REFERENCE": 2634,
+    "PERSON": 5442,
+    "QUANTITY": 798,
+    "PREFERENCE": 1043,
+    "SIZE": 2204,
+    "GUESTS": 1439,
+    "PRICE": 633,
+    "ORIGIN": 3595,
+    "DESTINATION": 3239,
+    "SPECIALTY": 1948,
+    "COLOR": 878,
+    "ROOM_NUMBER": 711,
+    "DURATION": 1131,
+    "PASSENGERS": 363
+  },
+  "rows_per_intent_and_domain": {
+    "train": 630,
+    "validation": 135,
+    "test": 135
+  },
+  "independent_test_audit": {
+    "sentence_overlap_train_validation": 0,
+    "template_id_overlap_train_validation": 0,
+    "normalized_template_shape_overlap_train_validation": 0,
+    "entity_value_overlap_train_validation": 0,
+    "duplicate_test_sentences": 0,
+    "test_rows_with_parent_id": 0,
+    "test_rows_annotation_validated": 4050,
+    "unique_test_entity_values": 620,
+    "unique_test_template_shapes": 90,
+    "semantic_guardrails_passed": true,
+    "test_templates_reviewed": 90,
+    "method": "Reviewed all 90 held-out test templates by domain and intent; replaced generic slot pools with placeholder-specific, domain-appropriate Egyptian Arabic values; corrected unnatural template wording; validated every row Tokens/BIO_Tags/Entities/Slots/Offsets; compared normalized sentences, template IDs/shapes and entity values against unchanged train/validation."
+  },
+  "seed": 20261226,
+  "source": "Synthetic Egyptian Arabic held-out test set; train and validation retained byte-for-byte."
+}

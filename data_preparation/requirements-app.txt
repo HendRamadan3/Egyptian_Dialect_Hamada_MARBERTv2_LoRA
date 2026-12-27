@@ -1,0 +1,11 @@
+# Existing project dependencies plus the Ahmed Streamlit interface.
+pandas
+scikit-learn
+joblib
+numpy
+torch
+transformers
+peft
+accelerate
+safetensors
+streamlit

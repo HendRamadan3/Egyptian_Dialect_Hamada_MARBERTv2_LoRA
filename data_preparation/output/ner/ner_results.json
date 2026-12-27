@@ -1,0 +1,913 @@
+{
+  "model": "FeatureHasher + validation-selected SGDClassifier with BIO Viterbi decoding",
+  "selection": {
+    "criterion": "validation entity micro F1, then recall, then precision",
+    "alpha": 5e-05,
+    "max_iter": 12,
+    "transition_weight": 0.2,
+    "candidate_count": 4,
+    "test_used_for_selection": false
+  },
+  "training_sentences": 18900,
+  "validation_sentences": 4050,
+  "test_sentences": 4050,
+  "entity_types": [
+    "COLOR",
+    "DATE",
+    "DESTINATION",
+    "DURATION",
+    "FACILITY",
+    "GUESTS",
+    "LOCATION",
+    "ORIGIN",
+    "PASSENGERS",
+    "PERSON",
+    "PREFERENCE",
+    "PRICE",
+    "PRODUCT",
+    "QUANTITY",
+    "REFERENCE",
+    "ROOM_NUMBER",
+    "SERVICE",
+    "SIZE",
+    "SPECIALTY",
+    "TIME"
+  ],
+  "validation": {
+    "token_accuracy": 0.9837,
+    "token_macro_f1": 0.953,
+    "entity_precision": 0.9598,
+    "entity_recall": 0.9673,
+    "entity_micro_f1": 0.9635,
+    "gold_entities": 11430,
+    "predicted_entities": 11519,
+    "exact_entity_matches": 11056
+  },
+  "test": {
+    "token_accuracy": 0.7837,
+    "token_macro_f1": 0.5853,
+    "entity_precision": 0.5745,
+    "entity_recall": 0.4624,
+    "entity_micro_f1": 0.5124,
+    "gold_entities": 11655,
+    "predicted_entities": 9381,
+    "exact_entity_matches": 5389
+  },
+  "test_evaluated_once_after_selection": true,
+  "sequence_decoder": "Viterbi transitions estimated from training labels only",
+  "transition_weight_selected_on": "validation only",
+  "limitations": "Synthetic held-out test metrics; real-user performance requires separately annotated real Egyptian messages.",
+  "validation_error_examples": [
+    {
+      "sentence": "نفس دكتور نساء وتوليد بس عايز ابدل يوم الحجز واجي النهارده",
+      "gold_entities": [
+        {
+          "type": "SPECIALTY",
+          "value": "نساء وتوليد"
+        },
+        {
+          "type": "DATE",
+          "value": "النهارده"
+        }
+      ],
+      "predicted_entities": [
+        {
+          "type": "SPECIALTY",
+          "value": "نساء وتوليد"
+        },
+        {
+          "type": "DATE",
+          "value": "يوم الحجز"
+        },
+        {
+          "type": "DATE",
+          "value": "النهارده"
+        }
+      ]
+    },
+    {
+      "sentence": "انا من شبرا الخيمة وعاوز اشتري باور بانك ، ابعتهولي اخر الاسبوع",
+      "gold_entities": [
+        {
+          "type": "LOCATION",
+          "value": "شبرا الخيمة"
+        },
+        {
+          "type": "PRODUCT",
+          "value": "باور بانك"
+        },
+        {
+          "type": "DATE",
+          "value": "اخر الاسبوع"
+        }
+      ],
+      "predicted_entities": [
+        {
+          "type": "ORIGIN",
+          "value": "شبرا الخيمة"
+        },
+        {
+          "type": "PRODUCT",
+          "value": "باور بانك"
+        },
+        {
+          "type": "DATE",
+          "value": "اخر الاسبوع"
+        }
+      ]
+    },
+    {
+      "sentence": "انقل حجز دينا عاطف في مكتب البريد لمعاد تاني يوم الحد الساعة 11 الصبح",
+      "gold_entities": [
+        {
+          "type": "PERSON",
+          "value": "دينا عاطف"
+        },
+        {
+          "type": "FACILITY",
+          "value": "مكتب البريد"
+        },
+        {
+          "type": "DATE",
+          "value": "يوم الحد"
+        },
+        {
+          "type": "TIME",
+          "value": "الساعة 11 الصبح"
+        }
+      ],
+      "predicted_entities": [
+        {
+          "type": "PERSON",
+          "value": "دينا عاطف"
+        },
+        {
+          "type": "FACILITY",
+          "value": "مكتب البريد"
+        },
+        {
+          "type": "DATE",
+          "value": "تاني يوم الحد"
+        },
+        {
+          "type": "TIME",
+          "value": "الساعة 11 الصبح"
+        }
+      ]
+    },
+    {
+      "sentence": "انا نازل الساعة 8 الصبح ، ابعتلي تاكسي على التجمع الخامس",
+      "gold_entities": [
+        {
+          "type": "TIME",
+          "value": "الساعة 8 الصبح"
+        },
+        {
+          "type": "SERVICE",
+          "value": "تاكسي"
+        },
+        {
+          "type": "ORIGIN",
+          "value": "التجمع الخامس"
+        }
+      ],
+      "predicted_entities": [
+        {
+          "type": "TIME",
+          "value": "الساعة 8 الصبح"
+        },
+        {
+          "type": "SERVICE",
+          "value": "تاكسي"
+        },
+        {
+          "type": "LOCATION",
+          "value": "التجمع الخامس"
+        }
+      ]
+    },
+    {
+      "sentence": "سجل طلب زجاجة مية للجناح رقم 504 باسم ندى شريف",
+      "gold_entities": [
+        {
+          "type": "PRODUCT",
+          "value": "زجاجة مية"
+        },
+        {
+          "type": "ROOM_NUMBER",
+          "value": "504"
+        },
+        {
+          "type": "PERSON",
+          "value": "ندى شريف"
+        }
+      ],
+      "predicted_entities": [
+        {
+          "type": "PRODUCT",
+          "value": "زجاجة مية"
+        },
+        {
+          "type": "REFERENCE",
+          "value": "504"
+        },
+        {
+          "type": "PERSON",
+          "value": "ندى شريف"
+        }
+      ]
+    },
+    {
+      "sentence": "انا من الزيتون وعاوز اشتري كمبيوتر ، ابعتهولي تاني يوم العيد",
+      "gold_entities": [
+        {
+          "type": "LOCATION",
+          "value": "الزيتون"
+        },
+        {
+          "type": "PRODUCT",
+          "value": "كمبيوتر"
+        },
+        {
+          "type": "DATE",
+          "value": "تاني يوم العيد"
+        }
+      ],
+      "predicted_entities": [
+        {
+          "type": "ORIGIN",
+          "value": "الزيتون"
+        },
+        {
+          "type": "PRODUCT",
+          "value": "كمبيوتر"
+        },
+        {
+          "type": "DATE",
+          "value": "تاني يوم العيد"
+        }
+      ]
+    },
+    {
+      "sentence": "محتاجين نحجز ترابيزة في المطعم اول الشهر في فرع المنيرة لتلات اشخاص",
+      "gold_entities": [
+        {
+          "type": "SERVICE",
+          "value": "ترابيزة في المطعم"
+        },
+        {
+          "type": "DATE",
+          "value": "اول الشهر"
+        },
+        {
+          "type": "LOCATION",
+          "value": "المنيرة"
+        },
+        {
+          "type": "GUESTS",
+          "value": "لتلات اشخاص"
+        }
+      ],
+      "predicted_entities": [
+        {
+          "type": "SERVICE",
+          "value": "ترابيزة في المطعم"
+        },
+        {
+          "type": "DATE",
+          "value": "اول الشهر"
+        },
+        {
+          "type": "LOCATION",
+          "value": "المنيرة"
+        },
+        {
+          "type": "PASSENGERS",
+          "value": "لتلات اشخاص"
+        }
+      ]
+    },
+    {
+      "sentence": "انقل حجز عمر في مكتب خدمات المواطنين لمعاد تاني يوم الاربع الساعة 12 الضهر",
+      "gold_entities": [
+        {
+          "type": "PERSON",
+          "value": "عمر"
+        },
+        {
+          "type": "FACILITY",
+          "value": "مكتب خدمات المواطنين"
+        },
+        {
+          "type": "DATE",
+          "value": "يوم الاربع"
+        },
+        {
+          "type": "TIME",
+          "value": "الساعة 12 الضهر"
+        }
+      ],
+      "predicted_entities": [
+        {
+          "type": "PERSON",
+          "value": "عمر"
+        },
+        {
+          "type": "FACILITY",
+          "value": "مكتب خدمات المواطنين"
+        },
+        {
+          "type": "DATE",
+          "value": "تاني يوم الاربع"
+        },
+        {
+          "type": "TIME",
+          "value": "الساعة 12 الضهر"
+        }
+      ]
+    },
+    {
+      "sentence": "لو مديت اقامتي في فندق في قنا لمدة اسبوعين هدفع كام زيادة ؟",
+      "gold_entities": [
+        {
+          "type": "LOCATION",
+          "value": "قنا"
+        },
+        {
+          "type": "DURATION",
+          "value": "اسبوعين"
+        }
+      ],
+      "predicted_entities": [
+        {
+          "type": "SERVICE",
+          "value": "في فندق"
+        },
+        {
+          "type": "LOCATION",
+          "value": "قنا"
+        },
+        {
+          "type": "DURATION",
+          "value": "اسبوعين"
+        }
+      ]
+    },
+    {
+      "sentence": "انقل حجز احمد علي في الشهر العقاري لمعاد تاني يوم التلات الساعة عشرة الصبح",
+      "gold_entities": [
+        {
+          "type": "PERSON",
+          "value": "احمد علي"
+        },
+        {
+          "type": "FACILITY",
+          "value": "الشهر العقاري"
+        },
+        {
+          "type": "DATE",
+          "value": "يوم التلات"
+        },
+        {
+          "type": "TIME",
+          "value": "الساعة عشرة الصبح"
+        }
+      ],
+      "predicted_entities": [
+        {
+          "type": "PERSON",
+          "value": "احمد علي"
+        },
+        {
+          "type": "FACILITY",
+          "value": "الشهر العقاري"
+        },
+        {
+          "type": "DATE",
+          "value": "تاني يوم التلات"
+        },
+        {
+          "type": "TIME",
+          "value": "الساعة عشرة الصبح"
+        }
+      ]
+    },
+    {
+      "sentence": "سجل طلب غلاية مية للجناح رقم 101 باسم احمد",
+      "gold_entities": [
+        {
+          "type": "PRODUCT",
+          "value": "غلاية مية"
+        },
+        {
+          "type": "ROOM_NUMBER",
+          "value": "101"
+        },
+        {
+          "type": "PERSON",
+          "value": "احمد"
+        }
+      ],
+      "predicted_entities": [
+        {
+          "type": "PRODUCT",
+          "value": "غلاية مية"
+        },
+        {
+          "type": "REFERENCE",
+          "value": "101"
+        },
+        {
+          "type": "PERSON",
+          "value": "احمد"
+        }
+      ]
+    },
+    {
+      "sentence": "انقل حجز امير في مكتب التموين لمعاد تاني يوم الاربع الساعة 11",
+      "gold_entities": [
+        {
+          "type": "PERSON",
+          "value": "امير"
+        },
+        {
+          "type": "FACILITY",
+          "value": "مكتب التموين"
+        },
+        {
+          "type": "DATE",
+          "value": "يوم الاربع"
+        },
+        {
+          "type": "TIME",
+          "value": "الساعة 11"
+        }
+      ],
+      "predicted_entities": [
+        {
+          "type": "PERSON",
+          "value": "امير"
+        },
+        {
+          "type": "FACILITY",
+          "value": "مكتب التموين"
+        },
+        {
+          "type": "DATE",
+          "value": "تاني يوم الاربع"
+        },
+        {
+          "type": "TIME",
+          "value": "الساعة 11"
+        }
+      ]
+    },
+    {
+      "sentence": "احجزيلي اول معاد فاضي في السجل المدني الاحد الجاي في الزيتون",
+      "gold_entities": [
+        {
+          "type": "SERVICE",
+          "value": "معاد"
+        },
+        {
+          "type": "FACILITY",
+          "value": "السجل المدني"
+        },
+        {
+          "type": "DATE",
+          "value": "الاحد الجاي"
+        },
+        {
+          "type": "LOCATION",
+          "value": "الزيتون"
+        }
+      ],
+      "predicted_entities": [
+        {
+          "type": "FACILITY",
+          "value": "السجل المدني"
+        },
+        {
+          "type": "DATE",
+          "value": "الاحد الجاي"
+        },
+        {
+          "type": "LOCATION",
+          "value": "الزيتون"
+        }
+      ]
+    },
+    {
+      "sentence": "انقل حجز مريم عادل في السجل المدني لمعاد تاني يوم التلات الساعة 10 الصبح",
+      "gold_entities": [
+        {
+          "type": "PERSON",
+          "value": "مريم عادل"
+        },
+        {
+          "type": "FACILITY",
+          "value": "السجل المدني"
+        },
+        {
+          "type": "DATE",
+          "value": "يوم التلات"
+        },
+        {
+          "type": "TIME",
+          "value": "الساعة 10 الصبح"
+        }
+      ],
+      "predicted_entities": [
+        {
+          "type": "PERSON",
+          "value": "مريم عادل"
+        },
+        {
+          "type": "FACILITY",
+          "value": "السجل المدني"
+        },
+        {
+          "type": "DATE",
+          "value": "تاني يوم التلات"
+        },
+        {
+          "type": "TIME",
+          "value": "الساعة 10 الصبح"
+        }
+      ]
+    },
+    {
+      "sentence": "في باص طالع الساعة 10 بالليل من دمنهور ؟ احجزلي فيه لاتنين",
+      "gold_entities": [
+        {
+          "type": "SERVICE",
+          "value": "باص"
+        },
+        {
+          "type": "TIME",
+          "value": "الساعة 10 بالليل"
+        },
+        {
+          "type": "ORIGIN",
+          "value": "دمنهور"
+        },
+        {
+          "type": "PASSENGERS",
+          "value": "لاتنين"
+        }
+      ],
+      "predicted_entities": [
+        {
+          "type": "SERVICE",
+          "value": "باص"
+        },
+        {
+          "type": "TIME",
+          "value": "الساعة 10 بالليل"
+        },
+        {
+          "type": "ORIGIN",
+          "value": "دمنهور"
+        },
+        {
+          "type": "GUESTS",
+          "value": "لاتنين"
+        }
+      ]
+    },
+    {
+      "sentence": "حصل ظرف ومش هسافر ، شيل اسمي من رحلة القاهرة لحد المنصورة بعد بكرة",
+      "gold_entities": [
+        {
+          "type": "ORIGIN",
+          "value": "القاهرة"
+        },
+        {
+          "type": "DESTINATION",
+          "value": "المنصورة"
+        },
+        {
+          "type": "DATE",
+          "value": "بعد بكرة"
+        }
+      ],
+      "predicted_entities": [
+        {
+          "type": "ORIGIN",
+          "value": "رحلة القاهرة"
+        },
+        {
+          "type": "DESTINATION",
+          "value": "المنصورة"
+        },
+        {
+          "type": "DATE",
+          "value": "بعد بكرة"
+        }
+      ]
+    },
+    {
+      "sentence": "عايزين نحجز فندق لاربعة في دمنهور لمدة 6 ليالي",
+      "gold_entities": [
+        {
+          "type": "GUESTS",
+          "value": "لاربعة"
+        },
+        {
+          "type": "LOCATION",
+          "value": "دمنهور"
+        },
+        {
+          "type": "DURATION",
+          "value": "6 ليالي"
+        }
+      ],
+      "predicted_entities": [
+        {
+          "type": "SERVICE",
+          "value": "نحجز فندق"
+        },
+        {
+          "type": "GUESTS",
+          "value": "لاربعة"
+        },
+        {
+          "type": "LOCATION",
+          "value": "دمنهور"
+        },
+        {
+          "type": "DURATION",
+          "value": "6 ليالي"
+        }
+      ]
+    },
+    {
+      "sentence": "انا نازل الساعة 8 الصبح ، ابعتلي عربية مكيفة على ميدان سفير",
+      "gold_entities": [
+        {
+          "type": "TIME",
+          "value": "الساعة 8 الصبح"
+        },
+        {
+          "type": "SERVICE",
+          "value": "عربية مكيفة"
+        },
+        {
+          "type": "ORIGIN",
+          "value": "ميدان سفير"
+        }
+      ],
+      "predicted_entities": [
+        {
+          "type": "TIME",
+          "value": "الساعة 8 الصبح"
+        },
+        {
+          "type": "SERVICE",
+          "value": "عربية مكيفة"
+        }
+      ]
+    },
+    {
+      "sentence": "عايزين نحجز فندق لستة في الجيزة لمدة 3 ليالي",
+      "gold_entities": [
+        {
+          "type": "GUESTS",
+          "value": "لستة"
+        },
+        {
+          "type": "LOCATION",
+          "value": "الجيزة"
+        },
+        {
+          "type": "DURATION",
+          "value": "3 ليالي"
+        }
+      ],
+      "predicted_entities": [
+        {
+          "type": "SERVICE",
+          "value": "نحجز فندق"
+        },
+        {
+          "type": "GUESTS",
+          "value": "لستة"
+        },
+        {
+          "type": "LOCATION",
+          "value": "الجيزة"
+        },
+        {
+          "type": "DURATION",
+          "value": "3 ليالي"
+        }
+      ]
+    },
+    {
+      "sentence": "احجزيلي اول ميعاد فاضي في البنك الاتنين اللي جاي في شبرا",
+      "gold_entities": [
+        {
+          "type": "SERVICE",
+          "value": "ميعاد"
+        },
+        {
+          "type": "FACILITY",
+          "value": "البنك"
+        },
+        {
+          "type": "DATE",
+          "value": "الاتنين اللي جاي"
+        },
+        {
+          "type": "LOCATION",
+          "value": "شبرا"
+        }
+      ],
+      "predicted_entities": [
+        {
+          "type": "FACILITY",
+          "value": "البنك"
+        },
+        {
+          "type": "DATE",
+          "value": "الاتنين اللي جاي"
+        },
+        {
+          "type": "LOCATION",
+          "value": "شبرا"
+        }
+      ]
+    },
+    {
+      "sentence": "احجزيلي اول معاد فاضي في مكتب خدمات المواطنين التلات الجاي في المنيل",
+      "gold_entities": [
+        {
+          "type": "SERVICE",
+          "value": "معاد"
+        },
+        {
+          "type": "FACILITY",
+          "value": "مكتب خدمات المواطنين"
+        },
+        {
+          "type": "DATE",
+          "value": "التلات الجاي"
+        },
+        {
+          "type": "LOCATION",
+          "value": "المنيل"
+        }
+      ],
+      "predicted_entities": [
+        {
+          "type": "FACILITY",
+          "value": "مكتب خدمات المواطنين"
+        },
+        {
+          "type": "DATE",
+          "value": "التلات الجاي"
+        },
+        {
+          "type": "LOCATION",
+          "value": "المنيل"
+        }
+      ]
+    },
+    {
+      "sentence": "لو سمحت وصللي ساندوتش سجق من غير شطة على الرحاب الساعة 10 بالليل",
+      "gold_entities": [
+        {
+          "type": "PRODUCT",
+          "value": "ساندوتش سجق"
+        },
+        {
+          "type": "PREFERENCE",
+          "value": "من غير شطة"
+        },
+        {
+          "type": "LOCATION",
+          "value": "الرحاب"
+        },
+        {
+          "type": "TIME",
+          "value": "الساعة 10 بالليل"
+        }
+      ],
+      "predicted_entities": [
+        {
+          "type": "PRODUCT",
+          "value": "ساندوتش سجق"
+        },
+        {
+          "type": "PREFERENCE",
+          "value": "من غير شطة"
+        },
+        {
+          "type": "ORIGIN",
+          "value": "الرحاب"
+        },
+        {
+          "type": "TIME",
+          "value": "الساعة 10 بالليل"
+        }
+      ]
+    },
+    {
+      "sentence": "احجزيلي اول موعد فاضي في السجل المدني الاربع الجاي في العباسية",
+      "gold_entities": [
+        {
+          "type": "SERVICE",
+          "value": "موعد"
+        },
+        {
+          "type": "FACILITY",
+          "value": "السجل المدني"
+        },
+        {
+          "type": "DATE",
+          "value": "الاربع الجاي"
+        },
+        {
+          "type": "LOCATION",
+          "value": "العباسية"
+        }
+      ],
+      "predicted_entities": [
+        {
+          "type": "FACILITY",
+          "value": "السجل المدني"
+        },
+        {
+          "type": "DATE",
+          "value": "الاربع الجاي"
+        },
+        {
+          "type": "LOCATION",
+          "value": "العباسية"
+        }
+      ]
+    },
+    {
+      "sentence": "انا نازل الساعة 8 الصبح ، ابعتلي عربية على الجيزة",
+      "gold_entities": [
+        {
+          "type": "TIME",
+          "value": "الساعة 8 الصبح"
+        },
+        {
+          "type": "SERVICE",
+          "value": "عربية"
+        },
+        {
+          "type": "ORIGIN",
+          "value": "الجيزة"
+        }
+      ],
+      "predicted_entities": [
+        {
+          "type": "TIME",
+          "value": "الساعة 8 الصبح"
+        },
+        {
+          "type": "SERVICE",
+          "value": "عربية"
+        },
+        {
+          "type": "LOCATION",
+          "value": "الجيزة"
+        }
+      ]
+    },
+    {
+      "sentence": "انا نازل الساعة 11 الصبح ، ابعتلي عربية كبيرة على امبابة",
+      "gold_entities": [
+        {
+          "type": "TIME",
+          "value": "الساعة 11 الصبح"
+        },
+        {
+          "type": "SERVICE",
+          "value": "عربية كبيرة"
+        },
+        {
+          "type": "ORIGIN",
+          "value": "امبابة"
+        }
+      ],
+      "predicted_entities": [
+        {
+          "type": "TIME",
+          "value": "الساعة 11 الصبح"
+        },
+        {
+          "type": "SERVICE",
+          "value": "عربية كبيرة"
+        },
+        {
+          "type": "LOCATION",
+          "value": "امبابة"
+        }
+      ]
+    }
+  ]
+}

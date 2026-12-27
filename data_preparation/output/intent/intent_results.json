@@ -1,0 +1,110 @@
+{
+  "train_rows": 18900,
+  "validation_rows": 4050,
+  "test_rows": 4050,
+  "validation": {
+    "baseline": {
+      "accuracy": 0.8817,
+      "macro_f1": 0.882,
+      "weighted_f1": 0.882,
+      "classification_report": {
+        "Booking": {
+          "precision": 0.8551502145922747,
+          "recall": 0.9839506172839506,
+          "f1-score": 0.9150401836969001,
+          "support": 810.0
+        },
+        "Order": {
+          "precision": 0.7984496124031008,
+          "recall": 0.8901234567901235,
+          "f1-score": 0.8417980151780502,
+          "support": 810.0
+        },
+        "Inquiry": {
+          "precision": 0.9767441860465116,
+          "recall": 0.7777777777777778,
+          "f1-score": 0.865979381443299,
+          "support": 810.0
+        },
+        "Cancellation": {
+          "precision": 1.0,
+          "recall": 0.9234567901234568,
+          "f1-score": 0.9602053915275995,
+          "support": 810.0
+        },
+        "Modification": {
+          "precision": 0.8211678832116789,
+          "recall": 0.8333333333333334,
+          "f1-score": 0.8272058823529411,
+          "support": 810.0
+        },
+        "accuracy": 0.8817283950617284,
+        "macro avg": {
+          "precision": 0.8903023792507131,
+          "recall": 0.8817283950617284,
+          "f1-score": 0.882045770839758,
+          "support": 4050.0
+        },
+        "weighted avg": {
+          "precision": 0.8903023792507131,
+          "recall": 0.8817283950617284,
+          "f1-score": 0.882045770839758,
+          "support": 4050.0
+        }
+      }
+    }
+  },
+  "test": {
+    "baseline": {
+      "accuracy": 0.8472,
+      "macro_f1": 0.848,
+      "weighted_f1": 0.848,
+      "classification_report": {
+        "Booking": {
+          "precision": 0.8018757327080891,
+          "recall": 0.8444444444444444,
+          "f1-score": 0.8226097414311485,
+          "support": 810.0
+        },
+        "Order": {
+          "precision": 0.8254156769596199,
+          "recall": 0.8580246913580247,
+          "f1-score": 0.8414043583535109,
+          "support": 810.0
+        },
+        "Inquiry": {
+          "precision": 0.8260869565217391,
+          "recall": 0.8444444444444444,
+          "f1-score": 0.8351648351648352,
+          "support": 810.0
+        },
+        "Cancellation": {
+          "precision": 0.9959839357429718,
+          "recall": 0.9185185185185185,
+          "f1-score": 0.9556840077071291,
+          "support": 810.0
+        },
+        "Modification": {
+          "precision": 0.8,
+          "recall": 0.7703703703703704,
+          "f1-score": 0.7849056603773585,
+          "support": 810.0
+        },
+        "accuracy": 0.8471604938271605,
+        "macro avg": {
+          "precision": 0.849872460386484,
+          "recall": 0.8471604938271605,
+          "f1-score": 0.8479537206067965,
+          "support": 4050.0
+        },
+        "weighted avg": {
+          "precision": 0.849872460386484,
+          "recall": 0.8471604938271605,
+          "f1-score": 0.8479537206067965,
+          "support": 4050.0
+        }
+      }
+    }
+  },
+  "selected_model": "baseline"
+}

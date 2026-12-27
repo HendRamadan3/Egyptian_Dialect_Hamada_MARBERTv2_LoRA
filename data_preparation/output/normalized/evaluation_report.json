@@ -1,0 +1,52 @@
+{
+  "train": {
+    "rows": 18900,
+    "sentences_changed": 14070,
+    "sentence_change_rate": 0.744444,
+    "intent_preserved": true,
+    "domain_preserved": true,
+    "entity_count_preserved": true,
+    "entity_types_preserved": true,
+    "entity_values_preserved_after_normalization": true,
+    "bio_tags_and_offsets_valid": true,
+    "all_checks_passed": true
+  },
+  "validation": {
+    "rows": 4050,
+    "sentences_changed": 3088,
+    "sentence_change_rate": 0.762469,
+    "intent_preserved": true,
+    "domain_preserved": true,
+    "entity_count_preserved": true,
+    "entity_types_preserved": true,
+    "entity_values_preserved_after_normalization": true,
+    "bio_tags_and_offsets_valid": true,
+    "all_checks_passed": true
+  },
+  "test": {
+    "rows": 4050,
+    "sentences_changed": 3479,
+    "sentence_change_rate": 0.859012,
+    "intent_preserved": true,
+    "domain_preserved": true,
+    "entity_count_preserved": true,
+    "entity_types_preserved": true,
+    "entity_values_preserved_after_normalization": true,
+    "bio_tags_and_offsets_valid": true,
+    "all_checks_passed": true
+  },
+  "normalization_examples": [
+    {
+      "input": "عاوز احجز تذكره بكره",
+      "output": "عايز احجز تذكرة بكرة"
+    },
+    {
+      "input": "انهارده هطلب ٣ وجبات",
+      "output": "النهارده هطلب 3 وجبات"
+    },
+    {
+      "input": "عاااايز اروح دلوقت",
+      "output": "عايز اروح دلوقتي"
+    }
+  ]
+}

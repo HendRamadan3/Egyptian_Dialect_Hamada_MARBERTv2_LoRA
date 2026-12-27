@@ -1,0 +1,259 @@
+{
+  "model_name": "UBC-NLP/MARBERTv2",
+  "labels": [
+    "B-COLOR",
+    "B-DATE",
+    "B-DESTINATION",
+    "B-DURATION",
+    "B-FACILITY",
+    "B-GUESTS",
+    "B-LOCATION",
+    "B-ORIGIN",
+    "B-PASSENGERS",
+    "B-PERSON",
+    "B-PREFERENCE",
+    "B-PRICE",
+    "B-PRODUCT",
+    "B-QUANTITY",
+    "B-REFERENCE",
+    "B-ROOM_NUMBER",
+    "B-SERVICE",
+    "B-SIZE",
+    "B-SPECIALTY",
+    "B-TIME",
+    "I-DATE",
+    "I-DESTINATION",
+    "I-DURATION",
+    "I-FACILITY",
+    "I-GUESTS",
+    "I-LOCATION",
+    "I-ORIGIN",
+    "I-PASSENGERS",
+    "I-PERSON",
+    "I-PREFERENCE",
+    "I-PRICE",
+    "I-PRODUCT",
+    "I-QUANTITY",
+    "I-SERVICE",
+    "I-SIZE",
+    "I-SPECIALTY",
+    "I-TIME",
+    "O"
+  ],
+  "label2id": {
+    "B-COLOR": 0,
+    "B-DATE": 1,
+    "B-DESTINATION": 2,
+    "B-DURATION": 3,
+    "B-FACILITY": 4,
+    "B-GUESTS": 5,
+    "B-LOCATION": 6,
+    "B-ORIGIN": 7,
+    "B-PASSENGERS": 8,
+    "B-PERSON": 9,
+    "B-PREFERENCE": 10,
+    "B-PRICE": 11,
+    "B-PRODUCT": 12,
+    "B-QUANTITY": 13,
+    "B-REFERENCE": 14,
+    "B-ROOM_NUMBER": 15,
+    "B-SERVICE": 16,
+    "B-SIZE": 17,
+    "B-SPECIALTY": 18,
+    "B-TIME": 19,
+    "I-DATE": 20,
+    "I-DESTINATION": 21,
+    "I-DURATION": 22,
+    "I-FACILITY": 23,
+    "I-GUESTS": 24,
+    "I-LOCATION": 25,
+    "I-ORIGIN": 26,
+    "I-PASSENGERS": 27,
+    "I-PERSON": 28,
+    "I-PREFERENCE": 29,
+    "I-PRICE": 30,
+    "I-PRODUCT": 31,
+    "I-QUANTITY": 32,
+    "I-SERVICE": 33,
+    "I-SIZE": 34,
+    "I-SPECIALTY": 35,
+    "I-TIME": 36,
+    "O": 37
+  },
+  "id2label": {
+    "0": "B-COLOR",
+    "1": "B-DATE",
+    "2": "B-DESTINATION",
+    "3": "B-DURATION",
+    "4": "B-FACILITY",
+    "5": "B-GUESTS",
+    "6": "B-LOCATION",
+    "7": "B-ORIGIN",
+    "8": "B-PASSENGERS",
+    "9": "B-PERSON",
+    "10": "B-PREFERENCE",
+    "11": "B-PRICE",
+    "12": "B-PRODUCT",
+    "13": "B-QUANTITY",
+    "14": "B-REFERENCE",
+    "15": "B-ROOM_NUMBER",
+    "16": "B-SERVICE",
+    "17": "B-SIZE",
+    "18": "B-SPECIALTY",
+    "19": "B-TIME",
+    "20": "I-DATE",
+    "21": "I-DESTINATION",
+    "22": "I-DURATION",
+    "23": "I-FACILITY",
+    "24": "I-GUESTS",
+    "25": "I-LOCATION",
+    "26": "I-ORIGIN",
+    "27": "I-PASSENGERS",
+    "28": "I-PERSON",
+    "29": "I-PREFERENCE",
+    "30": "I-PRICE",
+    "31": "I-PRODUCT",
+    "32": "I-QUANTITY",
+    "33": "I-SERVICE",
+    "34": "I-SIZE",
+    "35": "I-SPECIALTY",
+    "36": "I-TIME",
+    "37": "O"
+  },
+  "max_length": 128,
+  "best_epoch": 3,
+  "validation": {
+    "token_accuracy": 0.9897,
+    "token_macro_f1": 0.9824,
+    "entity_precision": 0.9615,
+    "entity_recall": 0.9858,
+    "entity_micro_f1": 0.9735,
+    "gold_entities": 11430,
+    "predicted_entities": 11719,
+    "exact_entity_matches": 11268,
+    "per_entity_type": {
+      "COLOR": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 90
+      },
+      "DATE": {
+        "precision": 0.9635,
+        "recall": 0.9842,
+        "f1": 0.9738,
+        "support": 1395
+      },
+      "DESTINATION": {
+        "precision": 0.9957,
+        "recall": 0.9273,
+        "f1": 0.9603,
+        "support": 495
+      },
+      "DURATION": {
+        "precision": 0.8882,
+        "recall": 1.0,
+        "f1": 0.9408,
+        "support": 135
+      },
+      "FACILITY": {
+        "precision": 0.9953,
+        "recall": 1.0,
+        "f1": 0.9976,
+        "support": 630
+      },
+      "GUESTS": {
+        "precision": 0.9691,
+        "recall": 0.9968,
+        "f1": 0.9828,
+        "support": 315
+      },
+      "LOCATION": {
+        "precision": 0.9776,
+        "recall": 0.9987,
+        "f1": 0.9881,
+        "support": 1575
+      },
+      "ORIGIN": {
+        "precision": 0.9966,
+        "recall": 0.9966,
+        "f1": 0.9966,
+        "support": 585
+      },
+      "PASSENGERS": {
+        "precision": 0.8974,
+        "recall": 0.7778,
+        "f1": 0.8333,
+        "support": 45
+      },
+      "PERSON": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 855
+      },
+      "PREFERENCE": {
+        "precision": 0.9657,
+        "recall": 1.0,
+        "f1": 0.9825,
+        "support": 225
+      },
+      "PRICE": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 90
+      },
+      "PRODUCT": {
+        "precision": 0.9333,
+        "recall": 0.9671,
+        "f1": 0.9499,
+        "support": 1215
+      },
+      "QUANTITY": {
+        "precision": 0.8599,
+        "recall": 1.0,
+        "f1": 0.9247,
+        "support": 135
+      },
+      "REFERENCE": {
+        "precision": 1.0,
+        "recall": 0.9636,
+        "f1": 0.9815,
+        "support": 495
+      },
+      "ROOM_NUMBER": {
+        "precision": 0.8824,
+        "recall": 1.0,
+        "f1": 0.9375,
+        "support": 135
+      },
+      "SERVICE": {
+        "precision": 0.9135,
+        "recall": 0.9797,
+        "f1": 0.9454,
+        "support": 1530
+      },
+      "SIZE": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 405
+      },
+      "SPECIALTY": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 270
+      },
+      "TIME": {
+        "precision": 0.9408,
+        "recall": 1.0,
+        "f1": 0.9695,
+        "support": 810
+      }
+    }
+  },
+  "selection_metric": "validation entity_micro_f1",
+  "test_loaded_or_used": false
+}

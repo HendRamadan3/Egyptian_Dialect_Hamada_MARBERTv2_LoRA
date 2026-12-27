@@ -1,0 +1,6 @@
+﻿,Booking,Order,Inquiry,Cancellation,Modification
+Booking,684,15,58,3,50
+Order,13,695,41,0,61
+Inquiry,58,68,684,0,0
+Cancellation,1,20,0,744,45
+Modification,97,44,45,0,624

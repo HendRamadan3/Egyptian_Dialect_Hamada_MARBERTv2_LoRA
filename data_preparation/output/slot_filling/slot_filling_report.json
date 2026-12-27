@@ -1,0 +1,25 @@
+{
+  "evaluation_type": "oracle_entities_not_end_to_end_NER",
+  "reference_date": "2026-12-26",
+  "overall_slot_value_accuracy": 0.9985,
+  "matched_values": 76534,
+  "gold_slot_values": 76652,
+  "rows": 27000,
+  "by_split": {
+    "train": {
+      "slot_value_accuracy": 0.9978,
+      "matched_values": 53449,
+      "gold_slot_values": 53567
+    },
+    "validation": {
+      "slot_value_accuracy": 1.0,
+      "matched_values": 11430,
+      "gold_slot_values": 11430
+    },
+    "test": {
+      "slot_value_accuracy": 1.0,
+      "matched_values": 11655,
+      "gold_slot_values": 11655
+    }
+  }
+}

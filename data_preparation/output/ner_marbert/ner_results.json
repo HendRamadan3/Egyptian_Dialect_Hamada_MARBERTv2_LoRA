@@ -1,0 +1,1453 @@
+{
+  "model": "MARBERTv2 + LoRA Token Classification",
+  "base_model": "UBC-NLP/MARBERTv2",
+  "device": "cuda",
+  "training_sentences": 18900,
+  "validation_sentences": 4050,
+  "test_used": false,
+  "best_epoch": 3,
+  "best_validation_entity_f1": 0.9735,
+  "best_validation_metrics": {
+    "token_accuracy": 0.9897,
+    "token_macro_f1": 0.9824,
+    "entity_precision": 0.9615,
+    "entity_recall": 0.9858,
+    "entity_micro_f1": 0.9735,
+    "gold_entities": 11430,
+    "predicted_entities": 11719,
+    "exact_entity_matches": 11268,
+    "per_entity_type": {
+      "COLOR": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 90
+      },
+      "DATE": {
+        "precision": 0.9635,
+        "recall": 0.9842,
+        "f1": 0.9738,
+        "support": 1395
+      },
+      "DESTINATION": {
+        "precision": 0.9957,
+        "recall": 0.9273,
+        "f1": 0.9603,
+        "support": 495
+      },
+      "DURATION": {
+        "precision": 0.8882,
+        "recall": 1.0,
+        "f1": 0.9408,
+        "support": 135
+      },
+      "FACILITY": {
+        "precision": 0.9953,
+        "recall": 1.0,
+        "f1": 0.9976,
+        "support": 630
+      },
+      "GUESTS": {
+        "precision": 0.9691,
+        "recall": 0.9968,
+        "f1": 0.9828,
+        "support": 315
+      },
+      "LOCATION": {
+        "precision": 0.9776,
+        "recall": 0.9987,
+        "f1": 0.9881,
+        "support": 1575
+      },
+      "ORIGIN": {
+        "precision": 0.9966,
+        "recall": 0.9966,
+        "f1": 0.9966,
+        "support": 585
+      },
+      "PASSENGERS": {
+        "precision": 0.8974,
+        "recall": 0.7778,
+        "f1": 0.8333,
+        "support": 45
+      },
+      "PERSON": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 855
+      },
+      "PREFERENCE": {
+        "precision": 0.9657,
+        "recall": 1.0,
+        "f1": 0.9825,
+        "support": 225
+      },
+      "PRICE": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 90
+      },
+      "PRODUCT": {
+        "precision": 0.9333,
+        "recall": 0.9671,
+        "f1": 0.9499,
+        "support": 1215
+      },
+      "QUANTITY": {
+        "precision": 0.8599,
+        "recall": 1.0,
+        "f1": 0.9247,
+        "support": 135
+      },
+      "REFERENCE": {
+        "precision": 1.0,
+        "recall": 0.9636,
+        "f1": 0.9815,
+        "support": 495
+      },
+      "ROOM_NUMBER": {
+        "precision": 0.8824,
+        "recall": 1.0,
+        "f1": 0.9375,
+        "support": 135
+      },
+      "SERVICE": {
+        "precision": 0.9135,
+        "recall": 0.9797,
+        "f1": 0.9454,
+        "support": 1530
+      },
+      "SIZE": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 405
+      },
+      "SPECIALTY": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 270
+      },
+      "TIME": {
+        "precision": 0.9408,
+        "recall": 1.0,
+        "f1": 0.9695,
+        "support": 810
+      }
+    }
+  },
+  "validation_error_examples": [
+    {
+      "sentence": "انا في العبور وعايز اخد 2 ساندوتش فراخ سفري",
+      "gold_tags": [
+        "O",
+        "O",
+        "B-LOCATION",
+        "O",
+        "O",
+        "B-QUANTITY",
+        "B-PRODUCT",
+        "I-PRODUCT",
+        "O"
+      ],
+      "predicted_tags": [
+        "O",
+        "O",
+        "B-LOCATION",
+        "O",
+        "O",
+        "B-QUANTITY",
+        "B-PRODUCT",
+        "I-PRODUCT",
+        "I-PRODUCT"
+      ]
+    },
+    {
+      "sentence": "انقل حجز دينا عاطف في مكتب البريد لمعاد تاني يوم الحد الساعة 11 الصبح",
+      "gold_tags": [
+        "O",
+        "O",
+        "B-PERSON",
+        "I-PERSON",
+        "O",
+        "B-FACILITY",
+        "I-FACILITY",
+        "O",
+        "O",
+        "B-DATE",
+        "I-DATE",
+        "B-TIME",
+        "I-TIME",
+        "I-TIME"
+      ],
+      "predicted_tags": [
+        "O",
+        "O",
+        "B-PERSON",
+        "I-PERSON",
+        "O",
+        "B-FACILITY",
+        "I-FACILITY",
+        "O",
+        "B-DATE",
+        "I-DATE",
+        "I-DATE",
+        "B-TIME",
+        "I-TIME",
+        "I-TIME"
+      ]
+    },
+    {
+      "sentence": "انقل حجز عمر في مكتب خدمات المواطنين لمعاد تاني يوم الاربع الساعة 12 الضهر",
+      "gold_tags": [
+        "O",
+        "O",
+        "B-PERSON",
+        "O",
+        "B-FACILITY",
+        "I-FACILITY",
+        "I-FACILITY",
+        "O",
+        "O",
+        "B-DATE",
+        "I-DATE",
+        "B-TIME",
+        "I-TIME",
+        "I-TIME"
+      ],
+      "predicted_tags": [
+        "O",
+        "O",
+        "B-PERSON",
+        "O",
+        "B-FACILITY",
+        "I-FACILITY",
+        "I-FACILITY",
+        "O",
+        "B-DATE",
+        "I-DATE",
+        "I-DATE",
+        "B-TIME",
+        "I-TIME",
+        "I-TIME"
+      ]
+    },
+    {
+      "sentence": "عايزة اغير المحطة اللي هنزل فيها في حجز رقم 1188 ، هتبقى الزقازيق",
+      "gold_tags": [
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "B-REFERENCE",
+        "O",
+        "O",
+        "B-DESTINATION"
+      ],
+      "predicted_tags": [
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "B-REFERENCE",
+        "O",
+        "O",
+        "B-LOCATION"
+      ]
+    },
+    {
+      "sentence": "احجزلي اول ميعاد فاضي لقسم انف واذن وحنجرة في مستشفى الرحمة",
+      "gold_tags": [
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "B-SPECIALTY",
+        "I-SPECIALTY",
+        "I-SPECIALTY",
+        "O",
+        "B-FACILITY",
+        "I-FACILITY"
+      ],
+      "predicted_tags": [
+        "O",
+        "O",
+        "B-SERVICE",
+        "O",
+        "O",
+        "B-SPECIALTY",
+        "I-SPECIALTY",
+        "I-SPECIALTY",
+        "O",
+        "B-FACILITY",
+        "I-FACILITY"
+      ]
+    },
+    {
+      "sentence": "انقل حجز احمد علي في الشهر العقاري لمعاد تاني يوم التلات الساعة عشرة الصبح",
+      "gold_tags": [
+        "O",
+        "O",
+        "B-PERSON",
+        "I-PERSON",
+        "O",
+        "B-FACILITY",
+        "I-FACILITY",
+        "O",
+        "O",
+        "B-DATE",
+        "I-DATE",
+        "B-TIME",
+        "I-TIME",
+        "I-TIME"
+      ],
+      "predicted_tags": [
+        "O",
+        "O",
+        "B-PERSON",
+        "I-PERSON",
+        "O",
+        "B-FACILITY",
+        "I-FACILITY",
+        "O",
+        "B-DATE",
+        "I-DATE",
+        "I-DATE",
+        "B-TIME",
+        "I-TIME",
+        "I-TIME"
+      ]
+    },
+    {
+      "sentence": "انقل حجز امير في مكتب التموين لمعاد تاني يوم الاربع الساعة 11",
+      "gold_tags": [
+        "O",
+        "O",
+        "B-PERSON",
+        "O",
+        "B-FACILITY",
+        "I-FACILITY",
+        "O",
+        "O",
+        "B-DATE",
+        "I-DATE",
+        "B-TIME",
+        "I-TIME"
+      ],
+      "predicted_tags": [
+        "O",
+        "O",
+        "B-PERSON",
+        "O",
+        "B-FACILITY",
+        "I-FACILITY",
+        "O",
+        "B-DATE",
+        "I-DATE",
+        "I-DATE",
+        "B-TIME",
+        "I-TIME"
+      ]
+    },
+    {
+      "sentence": "مش محتاج التوصيلة من جامعة القاهرة لحد مطار القاهرة ، كنسلها",
+      "gold_tags": [
+        "O",
+        "O",
+        "O",
+        "O",
+        "B-ORIGIN",
+        "I-ORIGIN",
+        "O",
+        "B-DESTINATION",
+        "I-DESTINATION",
+        "O",
+        "O"
+      ],
+      "predicted_tags": [
+        "O",
+        "O",
+        "B-PRODUCT",
+        "O",
+        "B-ORIGIN",
+        "I-ORIGIN",
+        "O",
+        "B-DESTINATION",
+        "I-DESTINATION",
+        "O",
+        "O"
+      ]
+    },
+    {
+      "sentence": "انقل حجز مريم عادل في السجل المدني لمعاد تاني يوم التلات الساعة 10 الصبح",
+      "gold_tags": [
+        "O",
+        "O",
+        "B-PERSON",
+        "I-PERSON",
+        "O",
+        "B-FACILITY",
+        "I-FACILITY",
+        "O",
+        "O",
+        "B-DATE",
+        "I-DATE",
+        "B-TIME",
+        "I-TIME",
+        "I-TIME"
+      ],
+      "predicted_tags": [
+        "O",
+        "O",
+        "B-PERSON",
+        "I-PERSON",
+        "O",
+        "B-FACILITY",
+        "I-FACILITY",
+        "O",
+        "B-DATE",
+        "I-DATE",
+        "I-DATE",
+        "B-TIME",
+        "I-TIME",
+        "I-TIME"
+      ]
+    },
+    {
+      "sentence": "عايز اعمل طلب منزلي باسم احمد عشان زيارة دكتور",
+      "gold_tags": [
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "B-PERSON",
+        "O",
+        "B-SERVICE",
+        "I-SERVICE"
+      ],
+      "predicted_tags": [
+        "O",
+        "O",
+        "O",
+        "B-SERVICE",
+        "O",
+        "B-PERSON",
+        "O",
+        "B-SERVICE",
+        "I-SERVICE"
+      ]
+    },
+    {
+      "sentence": "عايز اعمل طلب منزلي باسم رامي عشان تمريض منزلي",
+      "gold_tags": [
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "B-PERSON",
+        "O",
+        "B-SERVICE",
+        "I-SERVICE"
+      ],
+      "predicted_tags": [
+        "O",
+        "O",
+        "O",
+        "I-SERVICE",
+        "O",
+        "B-PERSON",
+        "O",
+        "B-SERVICE",
+        "I-SERVICE"
+      ]
+    },
+    {
+      "sentence": "تكلفة خدمة ترجمة مستندات في مكتب المهندسين كام لو مستعجل ؟",
+      "gold_tags": [
+        "O",
+        "O",
+        "B-SERVICE",
+        "I-SERVICE",
+        "O",
+        "O",
+        "B-LOCATION",
+        "O",
+        "O",
+        "O",
+        "O"
+      ],
+      "predicted_tags": [
+        "O",
+        "O",
+        "B-SERVICE",
+        "I-SERVICE",
+        "O",
+        "B-FACILITY",
+        "B-LOCATION",
+        "O",
+        "O",
+        "O",
+        "O"
+      ]
+    },
+    {
+      "sentence": "احجزلي اول ميعاد فاضي لقسم عيون في المستشفى العام",
+      "gold_tags": [
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "B-SPECIALTY",
+        "O",
+        "B-FACILITY",
+        "I-FACILITY"
+      ],
+      "predicted_tags": [
+        "O",
+        "O",
+        "B-SERVICE",
+        "O",
+        "O",
+        "B-SPECIALTY",
+        "O",
+        "B-FACILITY",
+        "I-FACILITY"
+      ]
+    },
+    {
+      "sentence": "طلبت فلاشة مرتين ، كنسل الطلب رقم 1145",
+      "gold_tags": [
+        "O",
+        "B-PRODUCT",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "B-REFERENCE"
+      ],
+      "predicted_tags": [
+        "O",
+        "B-PRODUCT",
+        "B-QUANTITY",
+        "O",
+        "O",
+        "O",
+        "O",
+        "B-REFERENCE"
+      ]
+    },
+    {
+      "sentence": "مش محتاج التوصيلة من جامعة القاهرة لحد ميدان التحرير ، كنسلها",
+      "gold_tags": [
+        "O",
+        "O",
+        "O",
+        "O",
+        "B-ORIGIN",
+        "I-ORIGIN",
+        "O",
+        "B-DESTINATION",
+        "I-DESTINATION",
+        "O",
+        "O"
+      ],
+      "predicted_tags": [
+        "O",
+        "O",
+        "B-PRODUCT",
+        "O",
+        "B-ORIGIN",
+        "I-ORIGIN",
+        "O",
+        "B-DESTINATION",
+        "I-DESTINATION",
+        "O",
+        "O"
+      ]
+    },
+    {
+      "sentence": "عايز اعمل طلب منزلي باسم علي طه عشان تمريض منزلي",
+      "gold_tags": [
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "B-PERSON",
+        "I-PERSON",
+        "O",
+        "B-SERVICE",
+        "I-SERVICE"
+      ],
+      "predicted_tags": [
+        "O",
+        "O",
+        "O",
+        "B-SERVICE",
+        "O",
+        "B-PERSON",
+        "I-PERSON",
+        "O",
+        "B-SERVICE",
+        "I-SERVICE"
+      ]
+    },
+    {
+      "sentence": "محتاج تعديل على حجز جناح في فندق رقم 1173 عشان يبقى لستة",
+      "gold_tags": [
+        "O",
+        "O",
+        "O",
+        "O",
+        "B-SERVICE",
+        "I-SERVICE",
+        "I-SERVICE",
+        "O",
+        "B-REFERENCE",
+        "O",
+        "O",
+        "B-GUESTS"
+      ],
+      "predicted_tags": [
+        "O",
+        "O",
+        "O",
+        "O",
+        "B-SERVICE",
+        "I-SERVICE",
+        "O",
+        "O",
+        "B-ROOM_NUMBER",
+        "O",
+        "O",
+        "B-GUESTS"
+      ]
+    },
+    {
+      "sentence": "عايز اعمل طلب منزلي باسم هادي محمد عشان خدمة تمريض",
+      "gold_tags": [
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "B-PERSON",
+        "I-PERSON",
+        "O",
+        "B-SERVICE",
+        "I-SERVICE"
+      ],
+      "predicted_tags": [
+        "O",
+        "O",
+        "O",
+        "B-SERVICE",
+        "O",
+        "B-PERSON",
+        "I-PERSON",
+        "O",
+        "B-SERVICE",
+        "I-SERVICE"
+      ]
+    },
+    {
+      "sentence": "محتاج تعديل على حجز جناح في فندق رقم 1100 عشان يبقى لاربعة",
+      "gold_tags": [
+        "O",
+        "O",
+        "O",
+        "O",
+        "B-SERVICE",
+        "I-SERVICE",
+        "I-SERVICE",
+        "O",
+        "B-REFERENCE",
+        "O",
+        "O",
+        "B-GUESTS"
+      ],
+      "predicted_tags": [
+        "O",
+        "O",
+        "O",
+        "O",
+        "B-SERVICE",
+        "I-SERVICE",
+        "O",
+        "O",
+        "B-ROOM_NUMBER",
+        "O",
+        "O",
+        "B-GUESTS"
+      ]
+    },
+    {
+      "sentence": "في اتوبيس طالع الساعة 12 الضهر من اسكندرية ؟ احجزلي فيه لشخص واحد",
+      "gold_tags": [
+        "O",
+        "B-SERVICE",
+        "O",
+        "B-TIME",
+        "I-TIME",
+        "I-TIME",
+        "O",
+        "B-ORIGIN",
+        "O",
+        "O",
+        "O",
+        "B-PASSENGERS",
+        "I-PASSENGERS"
+      ],
+      "predicted_tags": [
+        "O",
+        "B-SERVICE",
+        "O",
+        "B-TIME",
+        "I-TIME",
+        "I-TIME",
+        "O",
+        "B-ORIGIN",
+        "O",
+        "O",
+        "B-SERVICE",
+        "B-PASSENGERS",
+        "I-PASSENGERS"
+      ]
+    },
+    {
+      "sentence": "اخر معاد للرجوع من الزقازيق لسوهاج يوم السبت الساعة كام ؟",
+      "gold_tags": [
+        "O",
+        "O",
+        "O",
+        "O",
+        "B-ORIGIN",
+        "B-DESTINATION",
+        "B-DATE",
+        "I-DATE",
+        "O",
+        "O",
+        "O"
+      ],
+      "predicted_tags": [
+        "O",
+        "O",
+        "O",
+        "O",
+        "B-ORIGIN",
+        "B-DESTINATION",
+        "B-DATE",
+        "I-DATE",
+        "B-TIME",
+        "O",
+        "O"
+      ]
+    },
+    {
+      "sentence": "احجزلي اول ميعاد فاضي لقسم نساء وتوليد في مركز النور",
+      "gold_tags": [
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "B-SPECIALTY",
+        "I-SPECIALTY",
+        "O",
+        "B-FACILITY",
+        "I-FACILITY"
+      ],
+      "predicted_tags": [
+        "O",
+        "O",
+        "B-SERVICE",
+        "O",
+        "O",
+        "B-SPECIALTY",
+        "I-SPECIALTY",
+        "O",
+        "B-FACILITY",
+        "I-FACILITY"
+      ]
+    },
+    {
+      "sentence": "نفس دكتور عظام بس عايز ابدل يوم الحجز واجي اول الشهر الجاي",
+      "gold_tags": [
+        "O",
+        "O",
+        "B-SPECIALTY",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "B-DATE",
+        "I-DATE",
+        "I-DATE"
+      ],
+      "predicted_tags": [
+        "O",
+        "O",
+        "B-SPECIALTY",
+        "O",
+        "O",
+        "O",
+        "B-DATE",
+        "O",
+        "O",
+        "B-DATE",
+        "I-DATE",
+        "I-DATE"
+      ]
+    },
+    {
+      "sentence": "مش محتاج التوصيلة من امبابة لحد التجمع الخامس ، كنسلها",
+      "gold_tags": [
+        "O",
+        "O",
+        "O",
+        "O",
+        "B-ORIGIN",
+        "O",
+        "B-DESTINATION",
+        "I-DESTINATION",
+        "O",
+        "O"
+      ],
+      "predicted_tags": [
+        "O",
+        "O",
+        "B-PRODUCT",
+        "O",
+        "B-ORIGIN",
+        "O",
+        "B-DESTINATION",
+        "I-DESTINATION",
+        "O",
+        "O"
+      ]
+    },
+    {
+      "sentence": "عايزة اغير المحطة اللي هنزل فيها في حجز رقم 1096 ، هتبقى اسكندرية",
+      "gold_tags": [
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "B-REFERENCE",
+        "O",
+        "O",
+        "B-DESTINATION"
+      ],
+      "predicted_tags": [
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "B-REFERENCE",
+        "O",
+        "O",
+        "B-LOCATION"
+      ]
+    },
+    {
+      "sentence": "عايزة اغير المحطة اللي هنزل فيها في حجز رقم 1163 ، هتبقى المنيا",
+      "gold_tags": [
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "B-REFERENCE",
+        "O",
+        "O",
+        "B-DESTINATION"
+      ],
+      "predicted_tags": [
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "B-REFERENCE",
+        "O",
+        "O",
+        "B-LOCATION"
+      ]
+    },
+    {
+      "sentence": "عايز اعمل طلب منزلي باسم محمود ابراهيم عشان تمريض منزلي",
+      "gold_tags": [
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "B-PERSON",
+        "I-PERSON",
+        "O",
+        "B-SERVICE",
+        "I-SERVICE"
+      ],
+      "predicted_tags": [
+        "O",
+        "O",
+        "O",
+        "B-SERVICE",
+        "O",
+        "B-PERSON",
+        "I-PERSON",
+        "O",
+        "B-SERVICE",
+        "I-SERVICE"
+      ]
+    },
+    {
+      "sentence": "انقل حجز عمر سمير في السجل المدني لمعاد تاني الاربع الجاي الساعة 12 ونص",
+      "gold_tags": [
+        "O",
+        "O",
+        "B-PERSON",
+        "I-PERSON",
+        "O",
+        "B-FACILITY",
+        "I-FACILITY",
+        "O",
+        "O",
+        "B-DATE",
+        "I-DATE",
+        "B-TIME",
+        "I-TIME",
+        "I-TIME"
+      ],
+      "predicted_tags": [
+        "O",
+        "O",
+        "B-PERSON",
+        "I-PERSON",
+        "O",
+        "B-FACILITY",
+        "I-FACILITY",
+        "O",
+        "B-DATE",
+        "B-DATE",
+        "I-DATE",
+        "B-TIME",
+        "I-TIME",
+        "I-TIME"
+      ]
+    },
+    {
+      "sentence": "انا في شبرا الخيمة وعايز اخد 5 طبق كشري سفري",
+      "gold_tags": [
+        "O",
+        "O",
+        "B-LOCATION",
+        "I-LOCATION",
+        "O",
+        "O",
+        "B-QUANTITY",
+        "B-PRODUCT",
+        "I-PRODUCT",
+        "O"
+      ],
+      "predicted_tags": [
+        "O",
+        "O",
+        "B-LOCATION",
+        "I-LOCATION",
+        "O",
+        "O",
+        "B-QUANTITY",
+        "B-PRODUCT",
+        "I-PRODUCT",
+        "I-PRODUCT"
+      ]
+    },
+    {
+      "sentence": "عايزة اغير المحطة اللي هنزل فيها في حجز رقم 1198 ، هتبقى المنصورة",
+      "gold_tags": [
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "B-REFERENCE",
+        "O",
+        "O",
+        "B-DESTINATION"
+      ],
+      "predicted_tags": [
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "B-REFERENCE",
+        "O",
+        "O",
+        "B-LOCATION"
+      ]
+    }
+  ],
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.5801,
+      "validation": {
+        "token_accuracy": 0.9866,
+        "token_macro_f1": 0.9458,
+        "entity_precision": 0.9511,
+        "entity_recall": 0.9805,
+        "entity_micro_f1": 0.9656,
+        "gold_entities": 11430,
+        "predicted_entities": 11783,
+        "exact_entity_matches": 11207,
+        "per_entity_type": {
+          "COLOR": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 90
+          },
+          "DATE": {
+            "precision": 0.9555,
+            "recall": 0.9849,
+            "f1": 0.97,
+            "support": 1395
+          },
+          "DESTINATION": {
+            "precision": 0.989,
+            "recall": 0.9091,
+            "f1": 0.9474,
+            "support": 495
+          },
+          "DURATION": {
+            "precision": 0.8036,
+            "recall": 1.0,
+            "f1": 0.8911,
+            "support": 135
+          },
+          "FACILITY": {
+            "precision": 0.9844,
+            "recall": 1.0,
+            "f1": 0.9921,
+            "support": 630
+          },
+          "GUESTS": {
+            "precision": 0.8971,
+            "recall": 0.9968,
+            "f1": 0.9444,
+            "support": 315
+          },
+          "LOCATION": {
+            "precision": 0.9673,
+            "recall": 0.9962,
+            "f1": 0.9815,
+            "support": 1575
+          },
+          "ORIGIN": {
+            "precision": 0.9845,
+            "recall": 0.9795,
+            "f1": 0.982,
+            "support": 585
+          },
+          "PASSENGERS": {
+            "precision": 0.5625,
+            "recall": 0.2,
+            "f1": 0.2951,
+            "support": 45
+          },
+          "PERSON": {
+            "precision": 0.9988,
+            "recall": 0.9988,
+            "f1": 0.9988,
+            "support": 855
+          },
+          "PREFERENCE": {
+            "precision": 0.9215,
+            "recall": 0.9911,
+            "f1": 0.955,
+            "support": 225
+          },
+          "PRICE": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 90
+          },
+          "PRODUCT": {
+            "precision": 0.9404,
+            "recall": 0.9737,
+            "f1": 0.9567,
+            "support": 1215
+          },
+          "QUANTITY": {
+            "precision": 0.931,
+            "recall": 1.0,
+            "f1": 0.9643,
+            "support": 135
+          },
+          "REFERENCE": {
+            "precision": 0.9701,
+            "recall": 0.9818,
+            "f1": 0.9759,
+            "support": 495
+          },
+          "ROOM_NUMBER": {
+            "precision": 0.9302,
+            "recall": 0.8889,
+            "f1": 0.9091,
+            "support": 135
+          },
+          "SERVICE": {
+            "precision": 0.8899,
+            "recall": 0.9719,
+            "f1": 0.9291,
+            "support": 1530
+          },
+          "SIZE": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 405
+          },
+          "SPECIALTY": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 270
+          },
+          "TIME": {
+            "precision": 0.9463,
+            "recall": 1.0,
+            "f1": 0.9724,
+            "support": 810
+          }
+        }
+      }
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.0136,
+      "validation": {
+        "token_accuracy": 0.989,
+        "token_macro_f1": 0.9802,
+        "entity_precision": 0.9591,
+        "entity_recall": 0.9839,
+        "entity_micro_f1": 0.9713,
+        "gold_entities": 11430,
+        "predicted_entities": 11726,
+        "exact_entity_matches": 11246,
+        "per_entity_type": {
+          "COLOR": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 90
+          },
+          "DATE": {
+            "precision": 0.9561,
+            "recall": 0.9828,
+            "f1": 0.9692,
+            "support": 1395
+          },
+          "DESTINATION": {
+            "precision": 1.0,
+            "recall": 0.9091,
+            "f1": 0.9524,
+            "support": 495
+          },
+          "DURATION": {
+            "precision": 0.8133,
+            "recall": 1.0,
+            "f1": 0.897,
+            "support": 135
+          },
+          "FACILITY": {
+            "precision": 0.9984,
+            "recall": 1.0,
+            "f1": 0.9992,
+            "support": 630
+          },
+          "GUESTS": {
+            "precision": 0.9602,
+            "recall": 0.9968,
+            "f1": 0.9782,
+            "support": 315
+          },
+          "LOCATION": {
+            "precision": 0.971,
+            "recall": 1.0,
+            "f1": 0.9853,
+            "support": 1575
+          },
+          "ORIGIN": {
+            "precision": 0.9983,
+            "recall": 0.9966,
+            "f1": 0.9974,
+            "support": 585
+          },
+          "PASSENGERS": {
+            "precision": 0.8649,
+            "recall": 0.7111,
+            "f1": 0.7805,
+            "support": 45
+          },
+          "PERSON": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 855
+          },
+          "PREFERENCE": {
+            "precision": 0.9657,
+            "recall": 1.0,
+            "f1": 0.9825,
+            "support": 225
+          },
+          "PRICE": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 90
+          },
+          "PRODUCT": {
+            "precision": 0.9341,
+            "recall": 0.9679,
+            "f1": 0.9507,
+            "support": 1215
+          },
+          "QUANTITY": {
+            "precision": 0.906,
+            "recall": 1.0,
+            "f1": 0.9507,
+            "support": 135
+          },
+          "REFERENCE": {
+            "precision": 0.9979,
+            "recall": 0.9556,
+            "f1": 0.9763,
+            "support": 495
+          },
+          "ROOM_NUMBER": {
+            "precision": 0.859,
+            "recall": 0.9926,
+            "f1": 0.921,
+            "support": 135
+          },
+          "SERVICE": {
+            "precision": 0.9109,
+            "recall": 0.9758,
+            "f1": 0.9423,
+            "support": 1530
+          },
+          "SIZE": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 405
+          },
+          "SPECIALTY": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 270
+          },
+          "TIME": {
+            "precision": 0.9474,
+            "recall": 1.0,
+            "f1": 0.973,
+            "support": 810
+          }
+        }
+      }
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.0047,
+      "validation": {
+        "token_accuracy": 0.9897,
+        "token_macro_f1": 0.9824,
+        "entity_precision": 0.9615,
+        "entity_recall": 0.9858,
+        "entity_micro_f1": 0.9735,
+        "gold_entities": 11430,
+        "predicted_entities": 11719,
+        "exact_entity_matches": 11268,
+        "per_entity_type": {
+          "COLOR": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 90
+          },
+          "DATE": {
+            "precision": 0.9635,
+            "recall": 0.9842,
+            "f1": 0.9738,
+            "support": 1395
+          },
+          "DESTINATION": {
+            "precision": 0.9957,
+            "recall": 0.9273,
+            "f1": 0.9603,
+            "support": 495
+          },
+          "DURATION": {
+            "precision": 0.8882,
+            "recall": 1.0,
+            "f1": 0.9408,
+            "support": 135
+          },
+          "FACILITY": {
+            "precision": 0.9953,
+            "recall": 1.0,
+            "f1": 0.9976,
+            "support": 630
+          },
+          "GUESTS": {
+            "precision": 0.9691,
+            "recall": 0.9968,
+            "f1": 0.9828,
+            "support": 315
+          },
+          "LOCATION": {
+            "precision": 0.9776,
+            "recall": 0.9987,
+            "f1": 0.9881,
+            "support": 1575
+          },
+          "ORIGIN": {
+            "precision": 0.9966,
+            "recall": 0.9966,
+            "f1": 0.9966,
+            "support": 585
+          },
+          "PASSENGERS": {
+            "precision": 0.8974,
+            "recall": 0.7778,
+            "f1": 0.8333,
+            "support": 45
+          },
+          "PERSON": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 855
+          },
+          "PREFERENCE": {
+            "precision": 0.9657,
+            "recall": 1.0,
+            "f1": 0.9825,
+            "support": 225
+          },
+          "PRICE": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 90
+          },
+          "PRODUCT": {
+            "precision": 0.9333,
+            "recall": 0.9671,
+            "f1": 0.9499,
+            "support": 1215
+          },
+          "QUANTITY": {
+            "precision": 0.8599,
+            "recall": 1.0,
+            "f1": 0.9247,
+            "support": 135
+          },
+          "REFERENCE": {
+            "precision": 1.0,
+            "recall": 0.9636,
+            "f1": 0.9815,
+            "support": 495
+          },
+          "ROOM_NUMBER": {
+            "precision": 0.8824,
+            "recall": 1.0,
+            "f1": 0.9375,
+            "support": 135
+          },
+          "SERVICE": {
+            "precision": 0.9135,
+            "recall": 0.9797,
+            "f1": 0.9454,
+            "support": 1530
+          },
+          "SIZE": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 405
+          },
+          "SPECIALTY": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 270
+          },
+          "TIME": {
+            "precision": 0.9408,
+            "recall": 1.0,
+            "f1": 0.9695,
+            "support": 810
+          }
+        }
+      }
+    }
+  ],
+  "notes": [
+    "Test split was not loaded or evaluated.",
+    "Original FeatureHasher model under output/ner/ was not overwritten.",
+    "Subword labels are applied to the first subword only; other pieces are ignored for loss and scoring."
+  ]
+}

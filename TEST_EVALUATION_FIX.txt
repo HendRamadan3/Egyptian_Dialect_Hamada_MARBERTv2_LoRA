@@ -1,0 +1,20 @@
+NER Test Evaluation Fix
+=======================
+
+Only data_preparation/train_ner.py was modified.
+
+What changed:
+- --evaluate-test no longer tries to map every gold Test BIO tag through the
+  model's classifier label map.
+- Test gold tags are retained as strings for scoring.
+- Labels absent from the frozen classifier are reported explicitly under
+  test_metrics.gold_labels_not_supported_by_classifier.
+- The checkpoint is loaded for inference only. No training or model selection
+  is performed by --evaluate-test.
+
+Run from data_preparation:
+    python train_ner.py --evaluate-test
+
+Keep output/ner_marbert unchanged. This evaluation does not add missing
+classifier outputs; it reports their effect honestly. The Test set should not
+be used for further tuning.

@@ -1,0 +1,28 @@
+{
+  "model_type": "baseline",
+  "labels": [
+    "Booking",
+    "Order",
+    "Inquiry",
+    "Cancellation",
+    "Modification"
+  ],
+  "input_column": "Sentence",
+  "preprocessing": "Mina preprocess_text from text_preprocessing.py",
+  "selection_metric": "validation_macro_f1",
+  "selected_validation_macro_f1": 0.882,
+  "models": {
+    "baseline": {
+      "validation": {
+        "accuracy": 0.8817,
+        "macro_f1": 0.882,
+        "weighted_f1": 0.882
+      },
+      "test": {
+        "accuracy": 0.8472,
+        "macro_f1": 0.848,
+        "weighted_f1": 0.848
+      }
+    }
+  }
+}
